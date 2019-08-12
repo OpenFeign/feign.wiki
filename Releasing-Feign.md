@@ -1,12 +1,17 @@
 Here are the top things to know about OpenFeign releases.
- * OpenFeign uses release branches for major versions, supporting only the last two. For example, version 8 is released from the 8.x branch.
- * Releases are automated via [travis](https://travis-ci.org/OpenFeign/feign/builds/) by applying a tag of v#.#.# to a release branch. Ex. pushing the v7.4.0 tag from the 7.x branch releases feign 7.4.0.
- * Releases go to [bintray](https://bintray.com/openfeign/maven/feign) and shortly thereafter sync to maven central.
 
-Here's the release process, using for example version 7.4.0
+* OpenFeign maintains the most recent major version.
+* Releases are automated using [Travis CI](https://travis-ci.org/OpenFeign/feign/builds/).
+* Releases are deployed to [Maven Central](https://search.maven.org/).
 
-1. `git checkout 7.x`
-2. `git tag v7.4.0`
-3. `git push --tags`
-4. await https://travis-ci.org/OpenFeign/feign/builds/
-5. update examples to use 7.4.0
+How to perform a release:
+1.  Clone the repository.
+2.  Checkout the `master` branch.
+3.  Run the `release` script to set the next release version, push the tag, and update the versions to the next snapshot
+    `./travis/release.sh`
+4.  Wait for Travis CI complete the build.
+5.  Create a new GitHub Release summarizing the changes.
+
+TO DO:
+* Consider moving to CircleCI for speed
+* Update Gitter integration to announce builds and releases.
