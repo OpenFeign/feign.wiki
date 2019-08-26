@@ -20,3 +20,4 @@ Considerations:
    * Consider using SLF4J in all cases
    * Built in Performance characteristics
 * Annotation Processor as an alternative to Reflection based Proxies
+   * This may imply in re-working the current `Contract` implementations so code can be shared between reflective and non-reflective code
