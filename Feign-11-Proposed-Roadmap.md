@@ -1,31 +1,31 @@
-Some of these considerations have been attempted in FeignX.  We should consider moving these into Feign.
+# Roadmap
+## Feign 11 and beyond 
+Making _API_ clients easier
 
-Considerations:
+Short Term - What we're working on now. ⏰ 
+---
+* Response Caching
+  * Support caching of api responses.  Allow for user's to define under what conditions a response is eligible for caching and what type of caching mechanism should be used.
+  * Support in-memory caching and external cache implementations (EhCache, Google, Spring, etc...)
+* Complete URI Template expression support
+  * Support [level 1 through level 4](https://tools.ietf.org/html/rfc6570#section-1.2) URI template expressions.
+  * Use [URI Templates TCK](https://github.com/uri-templates/uritemplate-test) to verify compliance.
+* `Logger` API refactor
+  * Refactor the `Logger` API to adhere closer to frameworks like SLF4J providing a common mental model for logging within Feign.  This model will be used by Feign itself throughout and provide clearer direction on how the `Logger` will be used.
+* `Retry` API refactor
+  * Refactor the `Retry` API to support user-supplied conditions and better control over back-off policies. 
 
-* Java 11 Module Support
-* Async Execution through CompletableFuture
-   * Pluggable Executor Support
-* Reactive Execution through Reactive Streams
-   * Does this require explicit non-blocking with Netty?
-* Complete URI Template Support
-   * Level 1 - 4 support
-   * Better Object Expansion
-* Enhanced Retry through the use of Conditions and Backoff
-   * Exception Condition
-   * Status Code Condition
-   * Custom Condition
-   * Backoff Policies
-* Enhanced Logging
-   * Log external and internal messages
-   * Consider using SLF4J in all cases
-   * Built in Performance characteristics
-* Annotation Processor as an alternative to Reflection based Proxies
-   * This may imply in re-working the current `Contract` implementations so code can be shared between reflective and non-reflective code
-* Caching support
-   * Both when http headers are set or when user says so
-      * when user says to cache, any invocation that uses exact same args will read from cache, no HTTP request, no response parsing
-      * when using http headers, feign will need to handle the headers and include them on next request that use the same args. if 304, return the cached result from previous invocation, (Conditional GET support)
-   * Configurable and not enable by default
-   * Consider 2 implementations, default using java `Map` and alternative with guava `Cache`, maybe also make it pluggable with Spring Cache?
-* Metrics
-   * collection metrics about rate and time for requests. May be make detail level configurable, so can include metrics about time encondig/decoding and so on.
+Medium Term - What's up next. ⏲ 
+---
+* Metric API
+  * Provide a first-class Metrics API that user's can tap into to gain insight into the request/response lifecycle.  Possibly provide better [OpenTracing](https://opentracing.io/) support.
+* Async execution support via `CompletableFuture`
+  * Allow for `Future` chaining and executor management for the request/response lifecycle.  Implementation will likely require non-backward-compatible breaking changes.  However this feature is required before Reactive execution can be considered.
+* Reactive execution support via [Reactive Streams](https://www.reactive-streams.org/)
+  * For JDK 9+, consider a native implementation that uses `java.util.concurrent.Flow`.
+  * Support for [Project Reactor](https://projectreactor.io/) and [RxJava 2+](https://github.com/ReactiveX/RxJava) implementations on JDK 8.
+
+Long Term - The future ☁️ 
+---
+* Additional Circuit Breaker Support.
+  * Support additional Circuit Breaker implementations like [Resilience4J](https://resilience4j.readme.io/) and Spring Circuit Breaker
